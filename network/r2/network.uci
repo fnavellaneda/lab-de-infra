@@ -17,7 +17,7 @@ config device
 config interface 'lan'
 	option device 'br-lan'
 	option proto 'static'
-	option ipaddr '192.168.2.1'
+	option ipaddr '192.168.2.1/24'
 	option ip6assign '60'
 
 config interface 'wan'
@@ -33,4 +33,17 @@ config interface 'link'
 	option proto 'static'
 	option ipaddr '10.10.99.2'
 	option netmask '255.255.255.252'
+
+config interface 'wg0'
+	option proto 'wireguard'
+	option listen_port '51820'
+	list addresses '10.200.0.2/30'
+	option nohostroute '1'
+
+config wireguard_wg0 'isp'
+	option public_key 'oLVu5Uwg8E8I/i5+j1cf9RJidFQxTmm/RIVPHh1ijyU='
+	option endpoint_host '172.16.0.1'
+	option endpoint_port '51820'
+	option persistent_keepalive '25'
+	list allowed_ips '10.200.0.1/32'
 

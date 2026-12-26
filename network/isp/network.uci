@@ -1,0 +1,45 @@
+package network
+
+config interface 'loopback'
+	option device 'lo'
+	option proto 'static'
+	list ipaddr '127.0.0.1/8'
+
+config globals 'globals'
+	option dhcp_default_duid '0004b8e345d093ae4658a16667c771f1db9f'
+	option ula_prefix 'fd14:a230:bcaa::/48'
+
+config device
+	option name 'br-lan'
+	option type 'bridge'
+	list ports 'eth0'
+
+config interface 'lan'
+	option device 'br-lan'
+	option proto 'static'
+	option ipaddr '172.16.0.1/24'
+	option ip6assign '60'
+
+config interface 'wan'
+	option device 'eth1'
+	option proto 'dhcp'
+
+config interface 'wan6'
+	option device 'eth1'
+	option proto 'dhcpv6'
+
+config interface 'link'
+	option device 'eth2'
+	option proto 'static'
+	option ipaddr '10.10.100.2'
+	option netmask '255.255.255.252'
+
+config interface 'wg0'
+	option proto 'wireguard'
+	option listen_port '51820'
+	list addresses '10.200.0.1/30'
+
+config wireguard_wg0 'r2'
+	option public_key 'd9yPBtSst5JdUi2eHqUKvY9yXVHOKbqggkk4gTn/KRo='
+	list allowed_ips '10.200.0.2/32'
+

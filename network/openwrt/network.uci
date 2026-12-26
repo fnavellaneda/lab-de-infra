@@ -52,3 +52,9 @@ config interface 'link'
 	option ipaddr '10.10.99.1'
 	option netmask '255.255.255.252'
 
+config interface 'wanisp'
+	option device 'eth3'
+	option proto 'static'
+	option ipaddr '10.10.100.1'
+	option netmask '255.255.255.252'
+
