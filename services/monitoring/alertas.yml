@@ -6,3 +6,18 @@ groups:
         for: 30s
         annotations:
           summary: "El router {{ $labels.router }} no responde"
+      - alert: VecinoOSPFCaido
+        expr: lab_ospf_full{router=~"openwrt|r2"} < 1
+        for: 30s
+        annotations:
+          summary: "{{ $labels.router }} perdio su vecino OSPF"
+      - alert: SesionBGPCaida
+        expr: lab_bgp_up{router=~"openwrt|isp"} < 1
+        for: 30s
+        annotations:
+          summary: "{{ $labels.router }} perdio la sesion BGP"
+      - alert: TunelWireGuardCaido
+        expr: lab_wg_handshake_age > 180 or absent(lab_wg_handshake_age{router="r2"})
+        for: 30s
+        annotations:
+          summary: "Tunel WireGuard sin handshake en {{ $labels.router }}"
