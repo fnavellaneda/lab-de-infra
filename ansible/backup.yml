@@ -1,0 +1,27 @@
+- name: Backup de routers
+  hosts: routers
+  gather_facts: false
+  tasks:
+    - name: Crear carpeta local
+      file:
+        path: "backups/{{ inventory_hostname }}"
+        state: directory
+      delegate_to: localhost
+
+    - name: Leer configuraciones
+      raw: "{{ item.cmd }}"
+      register: salida
+      changed_when: false
+      loop:
+        - {file: network.uci, cmd: "uci export network | sed '/private_key/d'"}
+        - {file: firewall.uci, cmd: "uci export firewall"}
+        - {file: frr.conf, cmd: "vtysh -c 'show running-config'"}
+
+    - name: Guardar en monitor
+      copy:
+        content: "{{ item.stdout | replace('\r', '') }}"
+        dest: "backups/{{ inventory_hostname }}/{{ item.item.file }}"
+      loop: "{{ salida.results }}"
+      loop_control:
+        label: "{{ item.item.file }}"
+      delegate_to: localhost
