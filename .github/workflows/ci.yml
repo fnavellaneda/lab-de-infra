@@ -1,0 +1,23 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Sintaxis de Ansible
+        working-directory: ansible
+        run: |
+          for p in backup.yml metricas.yml; do
+            ansible-playbook -i hosts.ini --syntax-check $p
+          done
+      - name: Revisar scripts
+        run: shellcheck ansible/lab-metrics.sh
+      - name: Revisar reglas de alerta
+        run: docker run --rm -v "$PWD/services/monitoring:/m" --entrypoint promtool prom/prometheus:v2.53.3 check rules /m/alertas.yml
+      - name: Buscar secretos
+        run: |
+          if grep -rn "option private_key" network/; then exit 1; fi
+          if grep -rnE "discord(app)?\.com/api/webhooks/[0-9]+" .; then exit 1; fi
