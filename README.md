@@ -1,4 +1,6 @@
 # InfraLab
+
+![CI](https://github.com/fnavellaneda/lab-de-infra/actions/workflows/ci.yml/badge.svg)
 ## Topología
 
 ```mermaid
