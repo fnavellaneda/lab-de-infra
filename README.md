@@ -52,3 +52,9 @@ Cada router tiene su propio NAT de VirtualBox para salir a internet.
 | VLAN 20 (servicios) | Solo internet |
 
 Probado desde la VLAN 20: internet responde; monitoreo y r2 quedan bloqueados.
+
+## Monitoreo en funcionamiento
+
+![Dashboard de Grafana](docs/capturas/dashboard.png)
+
+![Alerta y recuperación en Discord](docs/capturas/alertas.png)
