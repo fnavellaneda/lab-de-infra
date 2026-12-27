@@ -1,6 +1,13 @@
 # InfraLab
 
 ![CI](https://github.com/fnavellaneda/lab-de-infra/actions/workflows/ci.yml/badge.svg)
+Laboratorio de redes virtualizado en VirtualBox, orientado a tareas de NOC y administración de sistemas.
+
+- **Redes:** VLANs con firewall entre zonas, OSPF, BGP y túnel WireGuard (OpenWrt + FRR).
+- **Monitoreo:** Prometheus y Grafana, con alertas a Discord por router, OSPF, BGP y túnel.
+- **Automatización:** backups y despliegue de métricas con Ansible, y validaciones con GitHub Actions.
+- **Operación:** [incidentes documentados](docs/incidentes) y [pruebas](docs/pruebas).
+
 ## Topología
 
 ![Topología](docs/topologia.svg)
