@@ -9,9 +9,6 @@ config defaults
 config zone
 	option name 'lan'
 	list network 'lan'
-	list network 'vlan10'
-	list network 'vlan20'
-	list network 'vlan30'
 	list network 'link'
 	list network 'wanisp'
 	option input 'ACCEPT'
@@ -132,4 +129,57 @@ config rule
 	option dest_port '22'
 	option target 'ACCEPT'
 	option src_ip '10.0.3.2'
+
+config zone 'gestion'
+	option name 'gestion'
+	list network 'vlan10'
+	option input 'ACCEPT'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+
+config zone 'servicios'
+	option name 'servicios'
+	list network 'vlan20'
+	option input 'REJECT'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+
+config zone 'monitoreo'
+	option name 'monitoreo'
+	list network 'vlan30'
+	option input 'ACCEPT'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+
+config forwarding 'gestion_lan'
+	option src 'gestion'
+	option dest 'lan'
+
+config forwarding 'gestion_servicios'
+	option src 'gestion'
+	option dest 'servicios'
+
+config forwarding 'gestion_monitoreo'
+	option src 'gestion'
+	option dest 'monitoreo'
+
+config forwarding 'gestion_wan'
+	option src 'gestion'
+	option dest 'wan'
+
+config forwarding 'monitoreo_lan'
+	option src 'monitoreo'
+	option dest 'lan'
+
+config forwarding 'monitoreo_servicios'
+	option src 'monitoreo'
+	option dest 'servicios'
+
+config forwarding 'monitoreo_wan'
+	option src 'monitoreo'
+	option dest 'wan'
+
+config forwarding 'servicios_wan'
+	option src 'servicios'
+	option dest 'wan'
 

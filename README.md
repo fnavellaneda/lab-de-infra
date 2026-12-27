@@ -43,3 +43,13 @@ Cada router tiene su propio NAT de VirtualBox para salir a internet.
 - openwrt redistribuye OSPF a BGP y BGP a OSPF, sin filtros (pendiente: route-maps).
 - Transporte de WireGuard: r2 llega a 172.16.0.1 por OSPF vía openwrt. Se usa `nohostroute=1` y el túnel solo enruta la IP /32 del otro extremo.
 - Pendiente: aislar las VLANs con firewall.
+
+## Segmentación
+
+| Origen | Puede llegar a |
+|---|---|
+| VLAN 10 (gestión) | Todo |
+| VLAN 30 (monitoreo) | Routers, servicios e internet |
+| VLAN 20 (servicios) | Solo internet |
+
+Probado desde la VLAN 20: internet responde; monitoreo y r2 quedan bloqueados.
