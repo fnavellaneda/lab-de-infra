@@ -1,0 +1,27 @@
+- name: Desplegar metricas en los routers
+  hosts: routers
+  gather_facts: false
+  tasks:
+    - name: Paquetes del exporter
+      raw: |
+        for p in prometheus-node-exporter-lua prometheus-node-exporter-lua-textfile; do
+          apk info -e $p >/dev/null || { apk add $p && echo CAMBIADO; }
+        done
+      register: paq
+      changed_when: "'CAMBIADO' in paq.stdout"
+
+    - name: Script de metricas
+      raw: |
+        cat > /tmp/nuevo.sh << 'FIN'
+        {{ lookup('file', 'lab-metrics.sh') }}
+        FIN
+        cmp -s /tmp/nuevo.sh /root/lab-metrics.sh || { cp /tmp/nuevo.sh /root/lab-metrics.sh; echo CAMBIADO; }
+        chmod +x /root/lab-metrics.sh
+      register: scr
+      changed_when: "'CAMBIADO' in scr.stdout"
+
+    - name: Tarea programada
+      raw: |
+        grep -q lab-metrics.sh /etc/crontabs/root || { echo '* * * * * /root/lab-metrics.sh' >> /etc/crontabs/root; service cron enable; service cron restart; echo CAMBIADO; }
+      register: cron
+      changed_when: "'CAMBIADO' in cron.stdout"
