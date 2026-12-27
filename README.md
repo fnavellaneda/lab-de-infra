@@ -3,7 +3,7 @@
 ![CI](https://github.com/fnavellaneda/lab-de-infra/actions/workflows/ci.yml/badge.svg)
 ## Topología
 
-![Topología](docs/topologia.png)
+![Topología](docs/topologia.svg)
 
 Cada router tiene su propio NAT de VirtualBox para salir a internet.
 
